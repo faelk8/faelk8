@@ -1,6 +1,5 @@
 ## Rafael Batista
 
-Analista de Dados <br>
 Engenheiro de Dados <br>
 Cientista de Dados <br>
 
