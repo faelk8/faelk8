@@ -1,29 +1,11 @@
-## Rafael Batista
+# Rafael Batista
 
-Engenheiro de Dados <br>
-Cientista de Dados <br>
+**Engenheiro de Dados**
+**Cientista de Dados**
 
-##
+---
 
-<div>
-  <a href="https://github.com/faelk8">
-    <img
-      height="180"
-      src="https://github-readme-stats.vercel.app/api?username=faelk8&show_icons=true&theme=dark&include_all_commits=true&count_private=true"
-      alt="Estatísticas do GitHub de Rafael Batista"
-    />
-  </a>
-
-  <a href="https://github.com/faelk8">
-    <img
-      height="180"
-      src="https://github-readme-stats.vercel.app/api/top-langs/?username=faelk8&layout=compact&langs_count=8&theme=dark"
-      alt="Linguagens mais utilizadas"
-    />
-  </a>
-</div>
-
-##
+### 🛠️ Tecnologias
 
 <div>
   <img align="center" alt="Apache Kafka" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/apachekafka/apachekafka-original.svg">
@@ -41,14 +23,16 @@ Cientista de Dados <br>
   <img align="center" alt="Docker" height="40" width="50" src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg">
 </div>
 
-##
+---
+
+### 🌐 Contato
 
 <div>
-  <a href="https://www.linkedin.com/in/rbtista/" target="_blank">
+  <a href="https://www.linkedin.com/in/rbtista/">
     <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
   </a>
 
-  <a href="https://www.kaggle.com/faelk8" target="_blank">
+  <a href="https://www.kaggle.com/faelk8">
     <img src="https://img.shields.io/badge/Kaggle-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white" alt="Kaggle">
   </a>
 </div>
