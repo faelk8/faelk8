@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: perfil
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   gerar:
@@ -41,5 +41,6 @@ jobs:
             echo "Sem mudanças."
           else
             git commit -m "chore: atualiza os SVGs do perfil"
+            git pull --rebase origin main
             git push
           fi
