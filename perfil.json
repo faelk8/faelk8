@@ -1,0 +1,195 @@
+{
+  "usuario": "faelk8",
+  "nome": "Rafael Batista",
+  "local": "Rio do Sul, SC",
+  "cargo": "Engenheiro de Dados",
+  "frase": "rodando pipelines no main",
+  "stack_header": [
+    "Kafka",
+    "Airflow",
+    "Spark",
+    "dbt",
+    "Kubernetes"
+  ],
+  "sobre": "Engenheiro de dados que gosta de entender como as coisas funcionam, do problema de negócio à arquitetura que ajuda a resolvê-lo. Começou analisando vendas e estoque, e foi da análise para a engenharia de dados: integração em tempo real, plataformas analíticas e pipelines em produção.",
+  "linhas": [
+    [
+      "agora",
+      "Engenheiro de Dados na BRID"
+    ],
+    [
+      "formação",
+      "Análise e Desenvolvimento de Sistemas (UNINTER) · Pós em Ciência de Dados e Big Data (Estácio)"
+    ],
+    [
+      "cursos",
+      "Cientista de Dados e Inteligência Artificial (Data Science Academy)"
+    ],
+    [
+      "construindo",
+      "Laboratórios de streaming, CDC e lakehouse e agentes de IA locais"
+    ],
+    [
+      "aprendendo",
+      "Kubernetes, Spark Declarative Pipelines e Databricks"
+    ],
+    [
+      "idiomas",
+      "Português nativo · inglês em estudo"
+    ]
+  ],
+  "marcos": [
+    [
+      "1.800+",
+      "bases conectadas em tempo real",
+      "Kafka, Debezium e AWS"
+    ],
+    [
+      "264",
+      "pipelines migrados",
+      "Python, dbt, Airflow, Kubernetes"
+    ],
+    [
+      "90%",
+      "menos tempo de execução",
+      "em alguns dos fluxos otimizados"
+    ]
+  ],
+  "destaques": [
+    {
+      "repo": "lab_race_stream",
+      "titulo": "RaceStream Lab",
+      "kicker": "streaming · eventos",
+      "descricao": "Corrida simulada de 20 carros como laboratório de streaming: eventos Avro no Kafka, projeções em PostgreSQL, dashboard por WebSocket e arquivo Parquet no MinIO com Spark.",
+      "tags": [
+        "Kafka",
+        "Avro",
+        "PostgreSQL",
+        "Spark",
+        "MinIO"
+      ]
+    },
+    {
+      "repo": "lab_cdc_kafka",
+      "titulo": "Laboratório CDC",
+      "kicker": "captura de mudanças · lakehouse",
+      "descricao": "Captura mudanças de um banco relacional com Debezium e distribui para Parquet diário, tabelas Apache Iceberg e outro PostgreSQL.",
+      "tags": [
+        "Kafka",
+        "Debezium",
+        "Iceberg",
+        "MinIO"
+      ]
+    },
+    {
+      "repo": "lab_clima",
+      "titulo": "ClimateWatch",
+      "kicker": "batch · proveniência",
+      "descricao": "Laboratório local de dados climáticos com coleta batch, proveniência e transformação com Spark Declarative Pipelines no Docker Compose.",
+      "tags": [
+        "Spark",
+        "Docker",
+        "Python"
+      ]
+    },
+    {
+      "repo": "lab_int_prompt",
+      "titulo": "Fuel Intelligence",
+      "kicker": "indicadores · análise",
+      "descricao": "Dos preços da ANP a indicadores semanais e mensais por município, UF e combustível, com PySpark e Streamlit.",
+      "tags": [
+        "PySpark",
+        "Streamlit",
+        "Python"
+      ]
+    },
+    {
+      "repo": "pix_guard",
+      "titulo": "PixGuard AI",
+      "kicker": "streaming · regras de fraude",
+      "descricao": "Laboratório com pagamentos fictícios: gera 100.000 eventos, publica no Kafka, congela offsets e processa com Spark Declarative Pipelines, comparando os caminhos via Kafka e offline.",
+      "tags": [
+        "Kafka",
+        "Spark",
+        "Docker",
+        "Python"
+      ]
+    },
+    {
+      "repo": "rafael_io",
+      "titulo": "Site pessoal",
+      "kicker": "web · portfólio",
+      "descricao": "Portfólio em português, inglês e espanhol, feito com HTML, CSS e JavaScript, com projetos importados do GitHub.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ]
+    }
+  ],
+  "em_construcao": [],
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/rbtista/",
+    "kaggle": "https://www.kaggle.com/faelk8",
+    "site": "https://faelk8.github.io/rafael_io/"
+  },
+  "linguagens_ignorar": [
+    "Jupyter Notebook"
+  ],
+  "stack": [
+    [
+      "linguagens",
+      [
+        "Python",
+        "SQL",
+        "R",
+        "Java",
+        "JavaScript",
+        "Shell"
+      ]
+    ],
+    [
+      "streaming e dados",
+      [
+        "Kafka",
+        "Debezium",
+        "Spark",
+        "Airflow",
+        "dbt",
+        "Iceberg",
+        "MinIO",
+        "Databricks"
+      ]
+    ],
+    [
+      "nuvem e infraestrutura",
+      [
+        "AWS",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "Linux",
+        "GitHub Actions"
+      ]
+    ],
+    [
+      "bancos de dados",
+      [
+        "PostgreSQL",
+        "MongoDB",
+        "SQL Server"
+      ]
+    ],
+    [
+      "ia e análise",
+      [
+        "PyTorch",
+        "TensorFlow",
+        "scikit-learn",
+        "Jupyter",
+        "Power BI"
+      ]
+    ]
+  ],
+  "icones": "kafka,py,postgres,mongodb,docker,kubernetes,aws,terraform,git,githubactions,linux,java,r,pytorch,tensorflow,vscode"
+}
