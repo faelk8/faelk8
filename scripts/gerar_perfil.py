@@ -364,7 +364,7 @@ def gerar_readme(cfg: dict) -> str:
     linhas += [
         tit("title-stack", "05 / Tecnologias"),
         '<p align="center">\n  <img src="profile/stack.svg" width="880" alt="Tecnologias que uso" />\n</p>\n',
-        f'<p align="center">\n  <img src="https://skillicons.dev/icons?i={cfg["icones"]}&theme=dark&perline=16" alt="Ícones das tecnologias" />\n</p>\n',
+        f'<p align="center">\n  <img src="https://skillicons.dev/icons?i={esc(quote(cfg["icones"], safe=","))}&theme=dark&perline=16" alt="Ícones das tecnologias" />\n</p>\n',
         tit("title-stats", "06 / Atividade"),
         '<p align="center">\n  <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub" />\n</p>\n',
         tit("title-contato", "07 / Contato"),
