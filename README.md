@@ -44,6 +44,10 @@
   <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub" />
 </p>
 
+<p align="center">
+  <img src="profile/contributions-3d.svg" width="880" alt="Contribuições do último ano em barras 3D" />
+</p>
+
 ## <img src="profile/title-contato.svg" width="880" alt="07 / Contato" />
 <p align="center">Aberto a conversas sobre dados, streaming e engenharia.<br/>
 <a href="https://www.linkedin.com/in/rbtista/">LinkedIn</a> · <a href="https://www.kaggle.com/faelk8">Kaggle</a> · <a href="https://faelk8.github.io/rafael_io/">Site pessoal</a></p>
