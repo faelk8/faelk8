@@ -71,24 +71,24 @@ def cursor(x: float, y: float, altura: float, atraso: float = 0.0) -> str:
             f'style="animation:blink 1.1s steps(1) {atraso}s infinite"/>')
 
 
-def moldura(l: int, a: int, raio: int = 12, preenchimento: str = BG) -> str:
+def moldura(larg: int, a: int, raio: int = 12, preenchimento: str = BG) -> str:
     """Retângulo de fundo com borda fina."""
-    return (f'<rect x="0.5" y="0.5" width="{l - 1}" height="{a - 1}" rx="{raio}" '
+    return (f'<rect x="0.5" y="0.5" width="{larg - 1}" height="{a - 1}" rx="{raio}" '
             f'fill="{preenchimento}" stroke="{LINHA}"/>')
 
 
 # ----------------------------------------------------------------------------- cabeçalho
 def gerar_header(cfg: dict) -> str:
     """Cabeçalho animado: nome, frase digitada com cursor e janela de código."""
-    l, a = 1000, 300
+    larg, a = 1000, 300
     frase = cfg["frase"]
     n = len(frase)
     cw = 17 * LARG_MONO
     x0, y0 = 44, 232
-    corpo = [moldura(l, a)]
+    corpo = [moldura(larg, a)]
     corpo.append(f'<text x="28" y="38" class="m" font-size="13" fill="{MUDO}">~/{esc(cfg["usuario"])} · '
                  f'online · {esc(cfg["local"])}</text>')
-    corpo.append(f'<circle cx="{l - 36}" cy="34" r="4" fill="{ACENTO}"/>')
+    corpo.append(f'<circle cx="{larg - 36}" cy="34" r="4" fill="{ACENTO}"/>')
     corpo.append(f'<text x="44" y="118" class="s" font-size="58" font-weight="600" fill="{TEXTO}">'
                  f'{esc(cfg["nome"].split()[0])}</text>')
     corpo.append(f'<text x="44" y="178" class="s" font-size="58" font-weight="600" fill="{ACENTO}">'
@@ -128,35 +128,35 @@ def gerar_header(cfg: dict) -> str:
         tspans = "".join(f'<tspan fill="{cor}">{esc(t)}</tspan>' for t, cor in partes)
         corpo.append(f'<text x="{jx + 20}" y="{y}" class="m" font-size="13" xml:space="preserve" '
                      f'style="animation:surge .4s ease {0.4 + i * 0.3:.1f}s both">{tspans}</text>')
-    return svg(l, a, f'{cfg["nome"]}, {cfg["cargo"]}', "".join(corpo),
+    return svg(larg, a, f'{cfg["nome"]}, {cfg["cargo"]}', "".join(corpo),
                f'Cabeçalho do perfil de {cfg["nome"]}: {cfg["cargo"]}. Frase animada: {frase}.')
 
 
 # ----------------------------------------------------------------------------- títulos de seção
 def gerar_titulo(numero: str, comando: str, rotulo: str, usuario: str) -> str:
     """Título de seção no formato de prompt de terminal, com cursor piscando."""
-    l, a = 880, 44
+    larg, a = 880, 44
     prefixo = f"{numero}  "
     texto_prompt = f"{usuario}@github:~$ "
     tam = 15
     cw = tam * LARG_MONO
     x_cmd = 22 + (len(prefixo) + len(texto_prompt)) * cw
-    corpo = [moldura(l, a, 8, PAINEL2), f'<rect x="0" y="6" width="3" height="{a - 12}" rx="1.5" fill="{ACENTO}"/>',
+    corpo = [moldura(larg, a, 8, PAINEL2), f'<rect x="0" y="6" width="3" height="{a - 12}" rx="1.5" fill="{ACENTO}"/>',
              (f'<text x="22" y="28" class="m" font-size="{tam}" xml:space="preserve">'
              f'<tspan fill="{MUDO}">{esc(prefixo)}</tspan><tspan fill="{ACENTO2}">{esc(texto_prompt)}</tspan>'
              f'<tspan fill="{TEXTO}" font-weight="600">{esc(comando)}</tspan></text>'),
              cursor(x_cmd + len(comando) * cw + 4, 13, 19),
-             f'<text x="{l - 18}" y="27" text-anchor="end" class="m" font-size="12" fill="{MUDO}">{esc(rotulo)}</text>']
-    return svg(l, a, f"{numero} {rotulo}", "".join(corpo))
+             f'<text x="{larg - 18}" y="27" text-anchor="end" class="m" font-size="12" fill="{MUDO}">{esc(rotulo)}</text>']
+    return svg(larg, a, f"{numero} {rotulo}", "".join(corpo))
 
 
 # ----------------------------------------------------------------------------- cartões
 def gerar_sobre(cfg: dict) -> str:
     """Cartão de apresentação com parágrafo e linhas rótulo/valor."""
-    l = 880
-    par = quebrar(cfg["sobre"], l - 64, 15, LARG_SANS)
+    larg = 880
+    par = quebrar(cfg["sobre"], larg - 64, 15, LARG_SANS)
     y = 44
-    corpo = [f'<rect x="0" y="0" width="{l}" height="0"/>']
+    corpo = [f'<rect x="0" y="0" width="{larg}" height="0"/>']
     for linha in par:
         corpo.append(f'<text x="32" y="{y}" class="s" font-size="15" fill="{TEXTO}">{esc(linha)}</text>')
         y += 24
@@ -166,21 +166,21 @@ def gerar_sobre(cfg: dict) -> str:
     for rotulo, valor in cfg["linhas"]:
         corpo.append(f'<text x="32" y="{y}" class="m" font-size="13" fill="{ACENTO}">◆</text>')
         corpo.append(f'<text x="52" y="{y}" class="m" font-size="13" fill="{SUAVE}">{esc(rotulo)}</text>')
-        for i, parte in enumerate(quebrar(valor, l - 64 - 170, 14, LARG_SANS)):
+        for i, parte in enumerate(quebrar(valor, larg - 64 - 170, 14, LARG_SANS)):
             corpo.append(f'<text x="190" y="{y + i * 20}" class="s" font-size="14" fill="{TEXTO}">{esc(parte)}</text>')
             if i:
                 y += 20
         y += 30
     a = y + 6
-    corpo[0] = moldura(l, a)
-    return svg(l, a, "Sobre", "".join(corpo), cfg["sobre"])
+    corpo[0] = moldura(larg, a)
+    return svg(larg, a, "Sobre", "".join(corpo), cfg["sobre"])
 
 
 def gerar_marcos(cfg: dict) -> str:
     """Três números de destaque da trajetória."""
-    l, a, n = 880, 132, len(cfg["marcos"])
+    larg, a, n = 880, 132, len(cfg["marcos"])
     gap = 16
-    w = (l - gap * (n - 1)) / n
+    w = (larg - gap * (n - 1)) / n
     corpo = []
     for i, (numero, rotulo, detalhe) in enumerate(cfg["marcos"]):
         x = i * (w + gap)
@@ -191,7 +191,7 @@ def gerar_marcos(cfg: dict) -> str:
                      f'style="font-variant-numeric:tabular-nums">{esc(numero)}</text>'
                      f'<text x="{x + 22:.1f}" y="88" class="s" font-size="14" font-weight="600" fill="{TEXTO}">{esc(rotulo)}</text>'
                      f'<text x="{x + 22:.1f}" y="110" class="m" font-size="12" fill="{MUDO}">{esc(detalhe)}</text></g>')
-    return svg(l, a, "Marcos da trajetória", "".join(corpo),
+    return svg(larg, a, "Marcos da trajetória", "".join(corpo),
                "; ".join(f"{n} {r} ({d})" for n, r, d in cfg["marcos"]))
 
 
@@ -205,36 +205,36 @@ def chip(x: float, y: float, texto: str, tam: int = 11) -> tuple[str, float]:
 
 def gerar_projeto(item: dict, dados: dict | None, em_construcao: bool = False) -> str:
     """Cartão de projeto, público (com dados do GitHub) ou em construção (sem link)."""
-    l, a = 430, 208
-    corpo = [moldura(l, a, 10, PAINEL), f'<rect x="1" y="1" width="{l - 2}" height="3" fill="{ACENTO if not em_construcao else ACENTO2}"/>',
+    larg, a = 430, 208
+    corpo = [moldura(larg, a, 10, PAINEL), f'<rect x="1" y="1" width="{larg - 2}" height="3" fill="{ACENTO if not em_construcao else ACENTO2}"/>',
              f'<text x="20" y="30" class="m" font-size="12" fill="{MUDO}">{esc(item.get("kicker", ""))}</text>']
     etiqueta = "em construção" if em_construcao else "público"
     ew = len(etiqueta) * 11 * LARG_MONO + 18
-    corpo.append(f'<rect x="{l - ew - 16:.1f}" y="16" width="{ew:.1f}" height="20" rx="10" fill="none" '
+    corpo.append(f'<rect x="{larg - ew - 16:.1f}" y="16" width="{ew:.1f}" height="20" rx="10" fill="none" '
                  f'stroke="{ACENTO if not em_construcao else SUAVE}"/>'
-                 f'<text x="{l - 16 - ew / 2:.1f}" y="30" text-anchor="middle" class="m" font-size="11" '
+                 f'<text x="{larg - 16 - ew / 2:.1f}" y="30" text-anchor="middle" class="m" font-size="11" '
                  f'fill="{ACENTO if not em_construcao else SUAVE}">{etiqueta}</text>')
     corpo.append(f'<text x="20" y="62" class="s" font-size="20" font-weight="600" fill="{TEXTO}">{esc(item["titulo"])}</text>')
-    for i, parte in enumerate(quebrar(item["descricao"], l - 40, 13, LARG_SANS)[:4]):
+    for i, parte in enumerate(quebrar(item["descricao"], larg - 40, 13, LARG_SANS)[:4]):
         corpo.append(f'<text x="20" y="{86 + i * 18}" class="s" font-size="13" fill="{MUDO}">{esc(parte)}</text>')
     x = 20.0
     for tag in item.get("tags", [])[:5]:
         s, w = chip(x, 156, tag)
-        if x + w > l - 20:
+        if x + w > larg - 20:
             break
         corpo.append(s)
         x += w + 6
     if dados and not em_construcao:
         info = f'{dados.get("language") or "—"} · atualizado {dados["pushed_at"][:10]}'
         corpo.append(f'<text x="20" y="196" class="m" font-size="11" fill="{MUDO}">{esc(info)}</text>')
-    return svg(l, a, item["titulo"], "".join(corpo), item["descricao"])
+    return svg(larg, a, item["titulo"], "".join(corpo), item["descricao"])
 
 
 # ----------------------------------------------------------------------------- estatísticas
 def gerar_stats(perfil: dict, repos: list[dict], linguagens: Counter, calendario: dict | None,
                 contagem: tuple[int, int] | None = None) -> str:
     """Números do GitHub, barra de linguagens e calendário de contribuições."""
-    l = 880
+    larg = 880
     corpo, y = [], 0
     estrelas = sum(r["stargazers_count"] for r in repos)
     anos = max(1, datetime.now(UTC).year - int(perfil["created_at"][:4]))
@@ -248,7 +248,7 @@ def gerar_stats(perfil: dict, repos: list[dict], linguagens: Counter, calendario
                (str(estrelas), "estrelas recebidas", "nos repositórios públicos"),
                (str(anos), "anos no GitHub", f'desde {perfil["created_at"][:4]}')]
     gap = 16
-    w = (l - gap * 3) / 4
+    w = (larg - gap * 3) / 4
     for i, (num, rot, det) in enumerate(cartoes):
         x = i * (w + gap)
         corpo.append(f'<rect x="{x + .5:.1f}" y="0.5" width="{w - 1:.1f}" height="104" rx="10" fill="{PAINEL}" stroke="{LINHA}"/>'
@@ -259,34 +259,34 @@ def gerar_stats(perfil: dict, repos: list[dict], linguagens: Counter, calendario
     y = 104 + 20
     total = sum(linguagens.values()) or 1
     top = linguagens.most_common(6)
-    corpo.append(f'<rect x="0.5" y="{y + .5}" width="{l - 1}" height="150" rx="10" fill="{PAINEL}" stroke="{LINHA}"/>')
+    corpo.append(f'<rect x="0.5" y="{y + .5}" width="{larg - 1}" height="150" rx="10" fill="{PAINEL}" stroke="{LINHA}"/>')
     corpo.append(f'<text x="20" y="{y + 30}" class="s" font-size="14" font-weight="600" fill="{TEXTO}">Linguagens mais usadas</text>')
-    corpo.append(f'<text x="{l - 20}" y="{y + 30}" text-anchor="end" class="m" font-size="11" fill="{MUDO}">por bytes nos repositórios públicos</text>')
-    xb, larg = 20.0, l - 40
-    corpo.append(f'<clipPath id="barra"><rect x="20" y="{y + 44}" width="{larg}" height="12" rx="6"/></clipPath><g clip-path="url(#barra)">')
+    corpo.append(f'<text x="{larg - 20}" y="{y + 30}" text-anchor="end" class="m" font-size="11" fill="{MUDO}">por bytes nos repositórios públicos</text>')
+    xb, larg_barra = 20.0, larg - 40
+    corpo.append(f'<clipPath id="barra"><rect x="20" y="{y + 44}" width="{larg_barra}" height="12" rx="6"/></clipPath><g clip-path="url(#barra)">')
     for i, (nome, bytes_) in enumerate(top):
-        wseg = larg * bytes_ / total
+        wseg = larg_barra * bytes_ / total
         corpo.append(f'<rect x="{xb:.1f}" y="{y + 44}" width="{wseg + .5:.1f}" height="12" fill="{SERIE[i % len(SERIE)]}"/>')
         xb += wseg
     corpo.append("</g>")
     for i, (nome, bytes_) in enumerate(top):
-        cx = 20 + (i % 3) * ((l - 40) / 3)
+        cx = 20 + (i % 3) * ((larg - 40) / 3)
         cy = y + 86 + (i // 3) * 26
         corpo.append(f'<circle cx="{cx + 5:.1f}" cy="{cy - 4}" r="5" fill="{SERIE[i % len(SERIE)]}"/>'
                      f'<text x="{cx + 18:.1f}" y="{cy}" class="s" font-size="13" fill="{TEXTO}">{esc(nome)}</text>'
-                     f'<text x="{cx + ((l - 40) / 3) - 24:.1f}" y="{cy}" text-anchor="end" class="m" font-size="12" '
+                     f'<text x="{cx + ((larg - 40) / 3) - 24:.1f}" y="{cy}" text-anchor="end" class="m" font-size="12" '
                      f'fill="{MUDO}" style="font-variant-numeric:tabular-nums">{100 * bytes_ / total:.1f}%</text>')
     y += 150 + 20
     if calendario:
         semanas = calendario["weeks"]
         alt = 178
-        corpo.append(f'<rect x="0.5" y="{y + .5}" width="{l - 1}" height="{alt}" rx="10" fill="{PAINEL}" stroke="{LINHA}"/>')
+        corpo.append(f'<rect x="0.5" y="{y + .5}" width="{larg - 1}" height="{alt}" rx="10" fill="{PAINEL}" stroke="{LINHA}"/>')
         corpo.append(f'<text x="20" y="{y + 30}" class="s" font-size="14" font-weight="600" fill="{TEXTO}">Contribuições no último ano</text>')
         corpo.append(f'<text x="20" y="{y + alt - 12}" class="m" font-size="11" fill="{MUDO}">conforme o calendário do perfil no GitHub</text>')
-        corpo.append(f'<text x="{l - 20}" y="{y + 30}" text-anchor="end" class="m" font-size="12" fill="{ACENTO}" '
+        corpo.append(f'<text x="{larg - 20}" y="{y + 30}" text-anchor="end" class="m" font-size="12" fill="{ACENTO}" '
                      f'style="font-variant-numeric:tabular-nums">{calendario["total"]} contribuições</text>')
         celula, passo = 11, 14
-        x0 = (l - len(semanas) * passo) / 2
+        x0 = (larg - len(semanas) * passo) / 2
         maximo = max((d["contributionCount"] for s in semanas for d in s["contributionDays"]), default=0) or 1
         for ix, sem in enumerate(semanas):
             for d in sem["contributionDays"]:
@@ -297,13 +297,13 @@ def gerar_stats(perfil: dict, repos: list[dict], linguagens: Counter, calendario
         y += alt + 8
     else:
         y += 0
-    return svg(l, y, "Atividade no GitHub", "".join(corpo),
+    return svg(larg, y, "Atividade no GitHub", "".join(corpo),
                f"{perfil['public_repos']} repositórios públicos, {estrelas} estrelas, {len(repos)} projetos próprios.")
 
 
 def gerar_stack(cfg: dict) -> str:
     """Grupos de tecnologias em pílulas, com quebra de linha automática."""
-    l, y = 880, 36
+    larg, y = 880, 36
     corpo = []
     for rotulo, itens in cfg["stack"]:
         corpo.append(f'<text x="24" y="{y}" class="m" font-size="12" fill="{ACENTO}">◆ {esc(rotulo)}</text>')
@@ -312,15 +312,15 @@ def gerar_stack(cfg: dict) -> str:
         for item in itens:
             s, w = chip(x, y, item, 12)
             w = len(item) * 12 * LARG_MONO + 16
-            if x + w > l - 24:
+            if x + w > larg - 24:
                 x, y = 24.0, y + 28
                 s, w = chip(x, y, item, 12)
             corpo.append(s)
             x += w + 8
         y += 44
     a = y - 8
-    corpo.insert(0, moldura(l, a))
-    return svg(l, a, "Tecnologias", "".join(corpo),
+    corpo.insert(0, moldura(larg, a))
+    return svg(larg, a, "Tecnologias", "".join(corpo),
                "; ".join(f"{r}: {', '.join(i)}" for r, i in cfg["stack"]))
 
 
@@ -329,10 +329,17 @@ def gerar_readme(cfg: dict) -> str:
     """Monte o README do perfil que reúne os SVGs e os links."""
     u, nome, lk = cfg["usuario"], cfg["nome"], cfg["links"]
     emb = cfg["em_construcao"]
-    tit = lambda arq, alt: f'## <img src="profile/{arq}.svg" width="880" alt="{alt}" />'
-    badge = lambda rotulo, cor, logo, url: (
-        f'<a href="{url}"><img src="https://img.shields.io/badge/{rotulo.replace(" ", "%20")}-181f2b?style=flat-square&logo={logo}'
-        f'&logoColor={cor}&labelColor=181f2b&color=181f2b" alt="{rotulo}" /></a>')
+
+    def tit(arq: str, alt: str) -> str:
+        """Título de seção como imagem SVG."""
+        return f'## <img src="profile/{arq}.svg" width="880" alt="{alt}" />'
+
+    def badge(rotulo: str, cor: str, logo: str, url: str) -> str:
+        """Selo de link no estilo do tema."""
+        return (
+            f'<a href="{url}"><img src="https://img.shields.io/badge/{rotulo.replace(" ", "%20")}-181f2b?style=flat-square&logo={logo}'
+            f'&logoColor={cor}&labelColor=181f2b&color=181f2b" alt="{rotulo}" /></a>')
+
     cards = "\n  ".join(
         f'<a href="https://github.com/{u}/{i["repo"]}"><img src="profile/project-{n}.svg" width="49%" alt="{i["titulo"]}: {i["descricao"]}" /></a>'
         for n, i in enumerate(cfg["destaques"], 1))
@@ -421,7 +428,11 @@ def main() -> None:
     """Leia a configuração, consulte o GitHub e escreva os SVGs em ``profile/``."""
     cfg = json.loads((RAIZ / "perfil.json").read_text(encoding="utf-8"))
     SAIDA.mkdir(exist_ok=True)
-    escrever = lambda nome, conteudo: (SAIDA / nome).write_text(conteudo, encoding="utf-8")
+
+    def escrever(nome: str, conteudo: str) -> None:
+        """Grave um arquivo gerado em ``profile/``."""
+        (SAIDA / nome).write_text(conteudo, encoding="utf-8")
+
     u = cfg["usuario"]
     escrever("header.svg", gerar_header(cfg))
     secoes = [("title-about", "01", "whoami", "sobre"), ("title-marcos", "02", "cat marcos.log", "trajetória"),
