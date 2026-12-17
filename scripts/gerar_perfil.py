@@ -303,6 +303,60 @@ def gerar_stats(perfil: dict, repos: list[dict], linguagens: Counter, calendario
                f"{perfil['public_repos']} repositórios públicos, {estrelas} estrelas, {len(repos)} projetos próprios.")
 
 
+def escurecer(cor: str, fator: float) -> str:
+    """Escureça uma cor hexadecimal multiplicando os canais por ``fator``."""
+    r, g, b = (int(cor[i:i + 2], 16) for i in (1, 3, 5))
+    return f"#{int(r * fator):02x}{int(g * fator):02x}{int(b * fator):02x}"
+
+
+def gerar_contribuicoes_3d(calendario: dict) -> str:
+    """Calendário de contribuições como barras isométricas (3D), uma por dia, em SVG puro."""
+    a, folga, h_max = 13.0, 0.12, 92.0
+    semanas = calendario["weeks"]
+    maximo = max((d["contributionCount"] for s in semanas for d in s["contributionDays"]), default=0) or 1
+    larg, topo = 880, 72.0
+    x0 = larg / 2 - (len(semanas) - 1 - 6) * a / 2  # centraliza a diagonal da grade
+
+    def ponto(i: float, j: float, z: float) -> tuple[float, float]:
+        """Projeta semana ``i``, dia ``j`` e altura ``z`` no plano da tela."""
+        return x0 + (i - j) * a, topo + (i + j) * a / 2 - z
+
+    celulas = []
+    for i, sem in enumerate(semanas):
+        for d in sem["contributionDays"]:
+            celulas.append((i + d["weekday"], i, d["weekday"], d))
+    celulas.sort(key=lambda c: (c[0], c[1]))  # de trás para a frente (pintor)
+    corpo = []
+    for _, i, j, d in celulas:
+        n = d["contributionCount"]
+        nivel = 0 if n == 0 else min(4, 1 + int(3 * n / maximo))
+        z = 2.0 if n == 0 else 5 + h_max * n / maximo
+        topo_cor = NIVEIS[nivel]
+        u0, u1 = i + folga, i + 1 - folga
+        v0, v1 = j + folga, j + 1 - folga
+        p = {nome: ponto(u, v, zz) for nome, (u, v, zz) in {
+            "t00": (u0, v0, z), "t10": (u1, v0, z), "t11": (u1, v1, z), "t01": (u0, v1, z),
+            "b01": (u0, v1, 0), "b11": (u1, v1, 0), "b10": (u1, v0, 0)}.items()}
+        def poly(chaves: list[str], cor: str) -> str:
+            return f'<polygon points="{" ".join(f"{p[k][0]:.1f},{p[k][1]:.1f}" for k in chaves)}" fill="{cor}"/>'
+        atraso = i * 0.02
+        corpo.append(
+            f'<g style="animation:surge .6s ease-out both;animation-delay:{atraso:.2f}s">'
+            + poly(["t01", "t11", "b11", "b01"], escurecer(topo_cor, 0.62))
+            + poly(["t11", "t10", "b10", "b11"], escurecer(topo_cor, 0.42))
+            + poly(["t00", "t10", "t11", "t01"], topo_cor)
+            + "</g>")
+    altura = int(topo + (len(semanas) + 7) * a / 2 + 44)
+    cabecalho = (moldura(larg, altura, 12, PAINEL)
+                 + f'<text x="24" y="32" class="s" font-size="15" font-weight="600" fill="{TEXTO}">Contribuições em 3D</text>'
+                 + f'<text x="{larg - 24}" y="32" text-anchor="end" class="m" font-size="12" fill="{ACENTO}" '
+                 f'style="font-variant-numeric:tabular-nums">{calendario["total"]} no último ano</text>'
+                 + f'<text x="24" y="{altura - 20}" class="m" font-size="11" fill="{MUDO}">'
+                 f"altura proporcional ao número de contribuições por dia (máximo: {maximo})</text>")
+    return svg(larg, altura, "Contribuições em 3D", cabecalho + "".join(corpo),
+               f"Barras isométricas com as contribuições diárias do último ano, total de {calendario['total']}.")
+
+
 def gerar_stack(cfg: dict) -> str:
     """Grupos de tecnologias em pílulas, com quebra de linha automática."""
     larg, y = 880, 36
@@ -367,6 +421,7 @@ def gerar_readme(cfg: dict) -> str:
         f'<p align="center">\n  <img src="https://skillicons.dev/icons?i={esc(quote(cfg["icones"], safe=","))}&theme=dark&perline=16" alt="Ícones das tecnologias" />\n</p>\n',
         tit("title-stats", "06 / Atividade"),
         '<p align="center">\n  <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub" />\n</p>\n',
+        '<p align="center">\n  <img src="profile/contributions-3d.svg" width="880" alt="Contribuições do último ano em barras 3D" />\n</p>\n',
         tit("title-contato", "07 / Contato"),
         ('<p align="center">Aberto a conversas sobre dados, streaming e engenharia.<br/>\n'
         f'<a href="{esc(lk["linkedin"])}">LinkedIn</a> · <a href="{esc(lk["kaggle"])}">Kaggle</a> · <a href="{esc(lk["site"])}">Site pessoal</a></p>\n'),
@@ -486,7 +541,10 @@ def main() -> None:
                 linguagens.update({k: v for k, v in api(f'repos/{u}/{r["name"]}/languages', tk).items() if k not in ignorar})
             except OSError:
                 continue
-        escrever("stats.svg", gerar_stats(perfil, repos, linguagens, calendario(u, tk), contagem_repos(u, tk)))
+        cal = calendario(u, tk)
+        escrever("stats.svg", gerar_stats(perfil, repos, linguagens, cal, contagem_repos(u, tk)))
+        if cal:
+            escrever("contributions-3d.svg", gerar_contribuicoes_3d(cal))
     print("SVGs gerados em", SAIDA)
 
 
