@@ -10,6 +10,8 @@ import json
 import os
 import subprocess
 import urllib.request
+from typing import Any
+from urllib.parse import quote
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
@@ -337,25 +339,25 @@ def gerar_readme(cfg: dict) -> str:
     def badge(rotulo: str, cor: str, logo: str, url: str) -> str:
         """Selo de link no estilo do tema."""
         return (
-            f'<a href="{url}"><img src="https://img.shields.io/badge/{rotulo.replace(" ", "%20")}-181f2b?style=flat-square&logo={logo}'
-            f'&logoColor={cor}&labelColor=181f2b&color=181f2b" alt="{rotulo}" /></a>')
+            f'<a href="{esc(url)}"><img src="https://img.shields.io/badge/{quote(rotulo)}-181f2b?style=flat-square&logo={quote(logo)}'
+            f'&logoColor={cor}&labelColor=181f2b&color=181f2b" alt="{esc(rotulo)}" /></a>')
 
     cards = "\n  ".join(
-        f'<a href="https://github.com/{u}/{i["repo"]}"><img src="profile/project-{n}.svg" width="49%" alt="{i["titulo"]}: {i["descricao"]}" /></a>'
+        f'<a href="https://github.com/{esc(u)}/{esc(i["repo"])}"><img src="profile/project-{n}.svg" width="49%" alt="{esc(i["titulo"])}: {esc(i["descricao"])}" /></a>'
         for n, i in enumerate(cfg["destaques"], 1))
     linhas = [
-        f'<div align="center">\n\n<img src="profile/header.svg" width="100%" alt="{nome}, {cfg["cargo"]}" />\n\n<br/>\n',
+        f'<div align="center">\n\n<img src="profile/header.svg" width="100%" alt="{esc(nome)}, {esc(cfg["cargo"])}" />\n\n<br/>\n',
         (f'{badge("LinkedIn", "80baff", "linkedin", lk["linkedin"])}\n{badge("Kaggle", "80baff", "kaggle", lk["kaggle"])}\n'
         f'{badge("Site pessoal", "80baff", "githubpages", lk["site"])}\n\n</div>\n'),
         tit("title-about", "01 / Sobre"),
-        f'<p align="center">\n  <img src="profile/about-card.svg" width="880" alt="{cfg["sobre"]}" />\n</p>\n',
+        f'<p align="center">\n  <img src="profile/about-card.svg" width="880" alt="{esc(cfg["sobre"])}" />\n</p>\n',
         tit("title-marcos", "02 / Trajetória"),
         '<p align="center">\n  <img src="profile/marcos.svg" width="880" alt="Marcos da trajetória profissional" />\n</p>\n',
         tit("title-projetos", "03 / Projetos em destaque"),
         f'<p align="center">\n  {cards}\n</p>\n',
     ]
     if emb:
-        privados = "\n  ".join(f'<img src="profile/building-{n}.svg" width="49%" alt="{i["titulo"]}: {i["descricao"]}" />'
+        privados = "\n  ".join(f'<img src="profile/building-{n}.svg" width="49%" alt="{esc(i["titulo"])}: {esc(i["descricao"])}" />'
                                for n, i in enumerate(emb, 1))
         linhas += [tit("title-construcao", "04 / Em construção"), f'<p align="center">\n  {privados}\n</p>\n',
                    '<p align="center"><sub>Repositórios privados enquanto estão em desenvolvimento.</sub></p>\n']
@@ -367,7 +369,7 @@ def gerar_readme(cfg: dict) -> str:
         '<p align="center">\n  <img src="profile/stats.svg" width="880" alt="Estatísticas do GitHub" />\n</p>\n',
         tit("title-contato", "07 / Contato"),
         ('<p align="center">Aberto a conversas sobre dados, streaming e engenharia.<br/>\n'
-        f'<a href="{lk["linkedin"]}">LinkedIn</a> · <a href="{lk["kaggle"]}">Kaggle</a> · <a href="{lk["site"]}">Site pessoal</a></p>\n'),
+        f'<a href="{esc(lk["linkedin"])}">LinkedIn</a> · <a href="{esc(lk["kaggle"])}">Kaggle</a> · <a href="{esc(lk["site"])}">Site pessoal</a></p>\n'),
         ('<p align="center"><sub>Os cartões e as estatísticas são gerados por <code>scripts/gerar_perfil.py</code> '
         'em um GitHub Action diário, mostrando dos repositórios privados apenas a contagem.</sub></p>\n'),
     ]
@@ -386,7 +388,7 @@ def token() -> str | None:
         return None
 
 
-def api(caminho: str, tk: str | None, corpo: dict | None = None):
+def api(caminho: str, tk: str | None, corpo: dict | None = None) -> Any:
     """Chame a API do GitHub (REST ou GraphQL) e devolva o JSON."""
     url = "https://api.github.com/" + caminho.lstrip("/")
     req = urllib.request.Request(url, data=json.dumps(corpo).encode() if corpo else None,
@@ -395,6 +397,18 @@ def api(caminho: str, tk: str | None, corpo: dict | None = None):
         req.add_header("Authorization", f"Bearer {tk}")
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
+
+
+def listar_repos(usuario: str, tk: str | None) -> list[dict]:
+    """Liste todos os repositórios públicos do usuário, paginando a API."""
+    todos: list[dict] = []
+    pagina = 1
+    while True:
+        lote = api(f"users/{usuario}/repos?per_page=100&type=owner&page={pagina}", tk)
+        todos += lote
+        if len(lote) < 100:
+            return todos
+        pagina += 1
 
 
 def calendario(usuario: str, tk: str | None) -> dict | None:
@@ -437,9 +451,15 @@ def main() -> None:
     escrever("header.svg", gerar_header(cfg))
     secoes = [("title-about", "01", "whoami", "sobre"), ("title-marcos", "02", "cat marcos.log", "trajetória"),
               ("title-projetos", "03", "ls projetos/ --destaque", "projetos"),
-              ("title-construcao", "04", "git checkout em-construcao", "em construção"),
               ("title-stack", "05", "cat stack.json", "tecnologias"), ("title-stats", "06", "git log --stat --all", "atividade"),
               ("title-contato", "07", "./contato.sh", "contato")]
+    if cfg["em_construcao"]:
+        secoes.insert(3, ("title-construcao", "04", "git checkout em-construcao", "em construção"))
+    # Remove arquivos de execuções anteriores que deixaram de ser gerados.
+    for velho in SAIDA.glob("building-*.svg"):
+        velho.unlink()
+    if not cfg["em_construcao"]:
+        (SAIDA / "title-construcao.svg").unlink(missing_ok=True)
     for arq, n, cmd, rot in secoes:
         escrever(f"{arq}.svg", gerar_titulo(n, cmd, rot, u))
     escrever("about-card.svg", gerar_sobre(cfg))
@@ -449,7 +469,7 @@ def main() -> None:
     tk = token()
     try:
         perfil = api(f"users/{u}", tk)
-        repos = [r for r in api(f"users/{u}/repos?per_page=100&type=owner", tk) if not r["fork"] and r["name"] != u]
+        repos = [r for r in listar_repos(u, tk) if not r["fork"] and r["name"] != u]
     except OSError as erro:
         print(f"Sem acesso à API ({erro}); mantendo os SVGs de dados anteriores.")
         perfil = None
