@@ -1,0 +1,45 @@
+name: Atualizar perfil
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - perfil.json
+      - scripts/gerar_perfil.py
+
+# Permissão mínima: só o necessário para gravar os SVGs gerados.
+permissions:
+  contents: write
+
+concurrency:
+  group: perfil
+  cancel-in-progress: true
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar SVGs e README
+        env:
+          # PERFIL_TOKEN (opcional, escopo repo) habilita a contagem de privados; sem ele, só dados públicos.
+          PERFIL_TOKEN: ${{ secrets.PERFIL_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/gerar_perfil.py
+      - name: Gravar alterações
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md profile
+          if git diff --cached --quiet; then
+            echo "Sem mudanças."
+          else
+            git commit -m "chore: atualiza os SVGs do perfil"
+            git push
+          fi
